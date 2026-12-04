@@ -36,7 +36,7 @@ public class Shooter {
     ///////////////////////////////////
 
     //TBH variables
-    static final double TBH_GAIN = 0.0001;
+    static final double TBH_GAIN = 0.00003;
     public double TBHpower = 1;
     public double TBHerror;
     public double shooterPower = 1;

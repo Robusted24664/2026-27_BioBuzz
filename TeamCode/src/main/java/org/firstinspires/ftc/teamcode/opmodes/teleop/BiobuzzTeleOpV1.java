@@ -148,12 +148,17 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
                 shooter.off();
             }
 
+
             //Drive
             if (gamepad1.y) {
                 drivetrain.stepStrafeTowardPoseD(-50,-50,43, mediumForward);
-
             } else {
-                drivetrain.strafeDrive(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+                // max speed is slowed unless left trigger is pulled
+                double maxSpeed  = (gamepad1.left_trigger > 0.5) ? 1.0 : 0.7;
+                double forward   = -maxSpeed * gamepad1.left_stick_y;
+                double left      = -maxSpeed * gamepad1.left_stick_x;
+                double rotateccw = -maxSpeed * gamepad1.right_stick_x;
+                drivetrain.strafeDrive(forward, left, rotateccw);
             }
 
             telemetry.addData("Status", "Running");
