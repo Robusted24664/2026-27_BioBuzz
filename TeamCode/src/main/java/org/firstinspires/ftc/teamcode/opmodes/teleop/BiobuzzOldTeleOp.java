@@ -25,7 +25,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 /**
@@ -38,9 +37,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
  * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
  * added to the Driver Station.
  */
-@TeleOp(name = "Biobuzz teleop", group = "AAA")
+@TeleOp(name = "Old Biobuzz TeleOp", group = "AAA")
 
-public class BiobuzzTeleOp extends LinearOpMode {
+public class BiobuzzOldTeleOp extends LinearOpMode {
 
     //Drivetrain
     DcMotor	frontLeft;

@@ -38,9 +38,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
  * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
  * added to the Driver Station.
  */
-@TeleOp
+@TeleOp(name = "Biobuzz TeleOp V1", group = "AAA")
 
-public class BiobuzzTestShooter extends LinearOpMode {
+public class BiobuzzTeleOpV1 extends LinearOpMode {
     public RoRobot robot = null;
 
 
