@@ -24,6 +24,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RoRobot;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
@@ -54,6 +55,7 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
         Shooter shooter = robot.shooter;
         Intake intake = robot.intake;
         Spindexer spindexer = robot.spindexer;
+        FlowerRamp flowerRamp = robot.flowerRamp;
 
         Drivetrain.DriveParameters slowForward = Drivetrain.getDriveParametersForSlowForward();
         Drivetrain.DriveParameters mediumForward = Drivetrain.getDriveParametersForMediumForward();
@@ -83,6 +85,7 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
         /////////
 
         waitForStart();
+        flowerRamp.up();
 
         //State for intakes, 1 is in, 0 is neutral, -1 is out
         int intakeState = 0;
@@ -130,12 +133,23 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
             if(gamepad1.xWasPressed()){
                 flywheelOn = !flywheelOn;
             }
+            /* decided to reuse dpadup and down for flower ramp
             if(gamepad1.dpadUpWasPressed()){
                 shooter.selectShooting();
             }
             if(gamepad1.dpadDownWasPressed()){
                 shooter.selectPassing();
             }
+            */
+
+            //Flower Ramp
+            if(gamepad1.dpadUpWasPressed()){
+                flowerRamp.up();
+            }
+            if(gamepad1.dpadDownWasPressed()){
+                flowerRamp.down();
+            }
+
 
             ////////////////////////////////////////////////
             //Optimal Flywheel velocity around 1760 - 1820//

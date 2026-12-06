@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
@@ -26,6 +27,7 @@ public class RoRobot {
     public Intake intake = null;
     public Shooter shooter = null;
     public Spindexer spindexer = null;
+    public FlowerRamp flowerRamp = null;
 
     ////////////////////////////////////
     // Other components
@@ -58,6 +60,7 @@ public class RoRobot {
         spindexer = new Spindexer(this, drivetrain.frontLeft);
         shooter = new Shooter(this, spindexer);
         intake = new Intake(this, spindexer);
+        flowerRamp = new FlowerRamp(this);
     }
 
 
@@ -110,5 +113,6 @@ public class RoRobot {
     public void initializeTeleOp() {
         // no extra initialization needed so far
     }
+
 
 }
