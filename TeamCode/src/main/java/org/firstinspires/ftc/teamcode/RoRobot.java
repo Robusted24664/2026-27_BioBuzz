@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.RoLimelight;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
 
@@ -28,6 +29,7 @@ public class RoRobot {
     public Shooter shooter = null;
     public Spindexer spindexer = null;
     public FlowerRamp flowerRamp = null;
+    public RoLimelight limelight = null;
 
     ////////////////////////////////////
     // Other components
@@ -61,6 +63,7 @@ public class RoRobot {
         shooter = new Shooter(this, spindexer);
         intake = new Intake(this, spindexer);
         flowerRamp = new FlowerRamp(this);
+        limelight = new RoLimelight(this);
     }
 
 
@@ -113,6 +116,13 @@ public class RoRobot {
     public void initializeTeleOp() {
         // no extra initialization needed so far
     }
+
+    public static enum COLOR {
+        RED,
+        BLUE,
+        IDK
+    }
+
 
 
 }
