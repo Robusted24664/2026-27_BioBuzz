@@ -53,28 +53,28 @@ public class RoLimelight {
     // Measure your cell's exact tag-center-to-cell-center distances and replace below.
     private static final Map<Integer, Double> UPRIGHT_TAG_OFFSETS_METERS = new HashMap<>();
     static {
-        UPRIGHT_TAG_OFFSETS_METERS.put(30, -0.160); // Far left when upright (e.g., -150 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(31, -0.070); // Inner left when upright (e.g., -50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(32,  0.070); // Inner right when upright (e.g., +50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(33,  0.160); // Far right when upright (e.g., +150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(30, -0.165); // Far left when upright (e.g., -165 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(31, -0.070); // Inner left when upright (e.g., -70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(32,  0.070); // Inner right when upright (e.g., +70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(33,  0.165); // Far right when upright (e.g., +165 mm)
     }
     static {
-        UPRIGHT_TAG_OFFSETS_METERS.put(34, -0.160); // Far left when upright (e.g., -150 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(35, -0.070); // Inner left when upright (e.g., -50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(36,  0.070); // Inner right when upright (e.g., +50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(37,  0.160); // Far right when upright (e.g., +150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(34, -0.165); // Far left when upright (e.g., -165 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(35, -0.070); // Inner left when upright (e.g., -70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(36,  0.070); // Inner right when upright (e.g., +70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(37,  0.165); // Far right when upright (e.g., +165 mm)
     }
     static {
-        UPRIGHT_TAG_OFFSETS_METERS.put(38, -0.160); // Far left when upright (e.g., -150 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(39, -0.070); // Inner left when upright (e.g., -50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(40,  0.070); // Inner right when upright (e.g., +50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(41,  0.160); // Far right when upright (e.g., +150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(38, -0.165); // Far left when upright (e.g., -165 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(39, -0.070); // Inner left when upright (e.g., -70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(40,  0.070); // Inner right when upright (e.g., +70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(41,  0.165); // Far right when upright (e.g., +165 mm)
     }
     static {
-        UPRIGHT_TAG_OFFSETS_METERS.put(42, -0.160); // Far left when upright (e.g., -150 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(43, -0.070); // Inner left when upright (e.g., -50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(44,  0.070); // Inner right when upright (e.g., +50 mm)
-        UPRIGHT_TAG_OFFSETS_METERS.put(45,  0.160); // Far right when upright (e.g., +150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(42, -0.165); // Far left when upright (e.g., -165 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(43, -0.070); // Inner left when upright (e.g., -70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(44,  0.070); // Inner right when upright (e.g., +70 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(45,  0.165); // Far right when upright (e.g., +165 mm)
     }
     /// ////////////////////////////////
     /// Constructor -- how I am initialized
