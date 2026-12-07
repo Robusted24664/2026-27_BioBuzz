@@ -8,10 +8,13 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.RoRobot;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 public class RoLimelight {
     /// ////////////////////////////////
@@ -35,11 +38,44 @@ public class RoLimelight {
     public List<LLResultTypes.FiducialResult> matchingAllTags = null;
     public List<LLResultTypes.FiducialResult> matchingNearTags = null;
     public List<LLResultTypes.FiducialResult> matchingFarTags = null;
+    private static final double KP_TURN = 0.022;
+    private static final double MIN_TURN_POWER = 0.12; // Overcomes static friction
+    private static final double MAX_TURN_POWER = 0.45;
+    private static final double ANGLE_TOLERANCE_DEG = 1.5;
 
     public int numRed = 0;
     public int numBlue = 0;
+    int alignedFrames = 0;
+    private String tags = "";
 
-
+    // Map each of the 4 tag IDs on your target cell to its physical horizontal offset
+    // IN METERS from the cell center when UPRIGHT (negative = left, positive = right).
+    // Measure your cell's exact tag-center-to-cell-center distances and replace below.
+    private static final Map<Integer, Double> UPRIGHT_TAG_OFFSETS_METERS = new HashMap<>();
+    static {
+        UPRIGHT_TAG_OFFSETS_METERS.put(30, -0.160); // Far left when upright (e.g., -150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(31, -0.070); // Inner left when upright (e.g., -50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(32,  0.070); // Inner right when upright (e.g., +50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(33,  0.160); // Far right when upright (e.g., +150 mm)
+    }
+    static {
+        UPRIGHT_TAG_OFFSETS_METERS.put(34, -0.160); // Far left when upright (e.g., -150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(35, -0.070); // Inner left when upright (e.g., -50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(36,  0.070); // Inner right when upright (e.g., +50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(37,  0.160); // Far right when upright (e.g., +150 mm)
+    }
+    static {
+        UPRIGHT_TAG_OFFSETS_METERS.put(38, -0.160); // Far left when upright (e.g., -150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(39, -0.070); // Inner left when upright (e.g., -50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(40,  0.070); // Inner right when upright (e.g., +50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(41,  0.160); // Far right when upright (e.g., +150 mm)
+    }
+    static {
+        UPRIGHT_TAG_OFFSETS_METERS.put(42, -0.160); // Far left when upright (e.g., -150 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(43, -0.070); // Inner left when upright (e.g., -50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(44,  0.070); // Inner right when upright (e.g., +50 mm)
+        UPRIGHT_TAG_OFFSETS_METERS.put(45,  0.160); // Far right when upright (e.g., +150 mm)
+    }
     /// ////////////////////////////////
     /// Constructor -- how I am initialized
     /// ////////////////////////////////
@@ -67,6 +103,7 @@ public class RoLimelight {
             for (LLResultTypes.FiducialResult tag : allTags) {
                 // for testing, we just say that everything matches
                 int tagId = tag.getFiducialId();
+                tags += " " + tagId;
                 if (RED_NEAR.contains(tagId)) {
                     numRed += 1;
                 }
@@ -120,57 +157,117 @@ public class RoLimelight {
         }
 
     }
-    /*
-    public void angleToTarget(List<LLResultTypes.FiducialResult> matchingTags){
+
+    public double angleToTarget(List<LLResultTypes.FiducialResult> matchingTags){
         if (!matchingTags.isEmpty()) {
-            // 2. Check if the first matched tag is upside-down
-            Pose3D tagPose = matchingTags.get(0).getTargetPoseCameraSpace();
-            double rollDeg = tagPose.getOrientation().getRoll(AngleUnit.DEGREES);
-            boolean isUpsideDown = Math.abs(rollDeg) > 135.0;
+            double centerTxDeg;
+            boolean isUpsideDown;
+            String modeUsed;
 
-            robot.opMode.telemetry.addData("Target Cell Visible", true);
-            robot.opMode.telemetry.addData("Matching Tags Seen", matchingTags.size());
-            robot.opMode.telemetry.addData("Tag Roll (deg)", "%.1f", rollDeg);
-            robot.opMode.telemetry.addData("Cell Upside-Down?", isUpsideDown);
-            robot.opMode.telemetry.addData("Tag list", tags);
-
-            // 3. Require at least 2 tags to average the spacing to the cell center
             if (matchingTags.size() >= 2) {
-                double sumTx = 0.0;
-                for (LLResultTypes.FiducialResult tag : matchingTags) {
-                    sumTx += tag.getTargetXDegrees();
-                }
-                double centerTxDeg = sumTx / matchingTags.size();
-                robot.opMode.telemetry.addData("Center Error (tx deg)", "%.2f", centerTxDeg);
+                // PRIMARY MODE: 2+ tags visible -> linear spacing interpolation/extrapolation
+                modeUsed = "2+ Tag Linear";
 
-                if (Math.abs(centerTxDeg) > ANGLE_TOLERANCE_DEG) {
-                    alignedFrames = 0;
-                    // Positive tx = target is to the right -> turn clockwise
-                    // Flip the sign of turnPower if your robot turns the wrong way
-                    double turnPower = centerTxDeg * KP_TURN;
-                    turnPower += Math.copySign(MIN_TURN_POWER, turnPower);
-                    turnPower = Range.clip(turnPower, -MAX_TURN_POWER, MAX_TURN_POWER);
-
-                    //rotateInPlace(turnPower);
-                } else {
-                    //rotateInPlace(0.0);
-                    alignedFrames++;
+                LLResultTypes.FiducialResult tagA = matchingTags.get(0);
+                LLResultTypes.FiducialResult tagB = matchingTags.get(0);
+                for (LLResultTypes.FiducialResult t : matchingTags) {
+                    if (t.getTargetXDegrees() < tagA.getTargetXDegrees()) tagA = t;
+                    if (t.getTargetXDegrees() > tagB.getTargetXDegrees()) tagB = t;
                 }
+
+                double uprightPosA = UPRIGHT_TAG_OFFSETS_METERS.get(tagA.getFiducialId());
+                double uprightPosB = UPRIGHT_TAG_OFFSETS_METERS.get(tagB.getFiducialId());
+
+                // tagA is further left in image (smaller tx) than tagB
+                isUpsideDown = uprightPosA > uprightPosB;
+
+                double posA = isUpsideDown ? -uprightPosA : uprightPosA;
+                double posB = isUpsideDown ? -uprightPosB : uprightPosB;
+
+                double txA = tagA.getTargetXDegrees();
+                double txB = tagB.getTargetXDegrees();
+
+                double degPerMeter = (txB - txA) / (posB - posA);
+                centerTxDeg = txA - (posA * degPerMeter);
+
             } else {
-                // Only 1 tag visible: stop or slowly scan until a 2nd tag enters view
-                //rotateInPlace(0.0);
-                robot.opMode.telemetry.addLine("Waiting for at least 2 tags from cell...");
+                // FALLBACK MODE: Only 1 tag visible -> 3D camera-space offset
+                modeUsed = "1-Tag 3D Fallback";
+
+                LLResultTypes.FiducialResult singleTag = matchingTags.get(0);
+                Pose3D tagPose = singleTag.getTargetPoseCameraSpace();
+
+                double rollDeg = tagPose.getOrientation().getRoll(AngleUnit.DEGREES);
+                isUpsideDown = Math.abs(rollDeg) > 135.0;
+
+                double uprightOffsetMeters = UPRIGHT_TAG_OFFSETS_METERS.get(singleTag.getFiducialId());
+                double effectiveOffsetMeters = isUpsideDown ? -uprightOffsetMeters : uprightOffsetMeters;
+
+                Position pos = tagPose.getPosition(); // X+ right, Y+ down, Z+ forward (meters)
+                double tagX = pos.x;
+                double tagZ = pos.z;
+
+                // Shift from the tag's X position back to the cell's horizontal center
+                double cellCenterX = tagX - effectiveOffsetMeters;
+                centerTxDeg = Math.toDegrees(Math.atan2(cellCenterX, tagZ));
+
+                robot.opMode.telemetry.addData("1-Tag Depth Z (m)", "%.2f", tagZ);
             }
-        } else {
-            //rotateInPlace(0.0);
-            robot.opMode.telemetry.addData("Target Cell Visible", false);
+
+            robot.opMode.telemetry.addData("Aim Mode", modeUsed);
+            robot.opMode.telemetry.addData("Tags Seen", matchingTags.size());
+            robot.opMode.telemetry.addData("Upside-Down?", isUpsideDown);
+            robot.opMode.telemetry.addData("Cell Center tx (deg)", "%.2f", centerTxDeg);
+            return centerTxDeg;
+
+        }
+        else {
+            return 90; //this is bad and SHOULD NOT HAPPEN
         }
     }
+
+    public  double angleToTargetNear(){
+        return angleToTarget(matchingNearTags);
+    }
+    public double angleToTargetFar(){
+        return angleToTarget(matchingFarTags);
+    }
+    public double angleToTargetWithOdo(Drivetrain drivetrain){
+        if(drivetrain.poseEst.getY() > 0){
+            return angleToTarget(matchingFarTags);
+        }
+        else {
+            return angleToTarget(matchingNearTags);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    /*
     public void turnToTarget(Drivetrain drivetrain){
 
+            if (Math.abs(centerTxDeg) > ANGLE_TOLERANCE_DEG) {
+                double turnPower = centerTxDeg * KP_TURN;
+                turnPower += Math.copySign(MIN_TURN_POWER, turnPower);
+                turnPower = Range.clip(turnPower, -MAX_TURN_POWER, MAX_TURN_POWER);
+                rotateInPlace(turnPower);
+            } else {
+                rotateInPlace(0.0);
+            }
     }
 
      */
+
+
 
 }
 
