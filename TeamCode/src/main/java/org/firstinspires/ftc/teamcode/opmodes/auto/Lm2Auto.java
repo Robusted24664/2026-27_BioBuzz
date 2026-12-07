@@ -1,0 +1,102 @@
+package org.firstinspires.ftc.teamcode.opmodes.auto;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.RoRobot;
+import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.RoLimelight;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
+
+public class Lm2Auto extends LinearOpMode {
+    public RoRobot robot = null;
+
+
+    @Override
+    public void runOpMode() {
+        robot = new RoRobot(hardwareMap, this);
+        robot.initializeAuto();
+        // convenient aliases (i.e., shorter names for the subsystems)
+        Drivetrain drivetrain = robot.drivetrain;
+        Shooter shooter = robot.shooter;
+        Intake intake = robot.intake;
+        Spindexer spindexer = robot.spindexer;
+        RoLimelight limelight = robot.limelight;
+        FlowerRamp flowerRamp = robot.flowerRamp;
+
+        Drivetrain.DriveParameters slowForward = Drivetrain.getDriveParametersForSlowForward();
+        Drivetrain.DriveParameters mediumForward = Drivetrain.getDriveParametersForMediumForward();
+        Drivetrain.DriveParameters fastForward = Drivetrain.getDriveParametersForFastForward();
+        Drivetrain.DriveParameters turboForward = Drivetrain.getDriveParametersForTurbo();
+
+
+
+        // the robot starting pos
+        // for init test pos is 0,0,0
+        drivetrain.setPoseD(-37.86, -62.77 + 48.0, 90);
+
+        while (opModeInInit()) {
+            telemetry.addLine("press a to select Red");
+            telemetry.addLine("press b to select Blue");
+            if(robot.opMode.gamepad1.aWasPressed()){
+                robot.isAutoRed = true;
+            } else if (robot.opMode.gamepad1.bWasPressed()){
+                robot.isAutoRed = false;
+            }
+            String color = robot.isAutoRed ? "Red" : "Blue";
+            telemetry.addData("alliance color", color);
+            drivetrain.updatePose();
+            drivetrain.reportPositionData();
+        }
+
+        /////////
+        //START//
+        /////////
+
+        waitForStart();
+
+        drivetrain.brakingOn();
+
+        //test for init test is forward 10in, turn 90 degrees, strafe right 5in
+        //-29.588 -54.219, 44.075
+        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
+        drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
+        //robot.strafeToPoseAndStopD(15,15,0, mediumForward);
+        for (int i=0; i<7; i++) {
+            shooter.shoot();
+        }
+
+        shooter.off();
+        intake.intakeBack(1);
+        drivetrain.strafeToPoseAndStopD(-58,-54,90, mediumForward);
+        drivetrain.strafeToPoseAndStopD(-60,-62,90, mediumForward);
+        sleep(500);
+        drivetrain.strafeToPoseAndStopD(-46,-54.219,90, mediumForward);
+        drivetrain.strafeToPoseAndStopD(-60.432,-62.219,90, mediumForward);//goes back towards the corner
+        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
+
+
+        //drivetrain.strafeToPoseAndStopD(-58,-54.219,90, mediumForward);
+        //drivetrain.strafeToPoseAndStopD(-46.432,-54.219,44.075, mediumForward);
+        // (int i=0; i<7; i++) {
+        //	shoot();
+        //}
+
+        //sleep(1000);
+        //intake(0);
+        intake.intakeBack(-1);
+
+        drivetrain.turnToHeadingDAndStop(90,mediumForward);
+
+        //-55.67, 24.249, 90, mediumForward
+        drivetrain.strafeToPoseAndStopD(-55.67,24.249,90,mediumForward);
+        // -60.797, -62.77, 90
+
+        sleep(1000);
+
+    }
+
+
+}
