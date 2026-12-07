@@ -89,6 +89,18 @@ public class RoLimelight {
         limelight.pipelineSwitch(0);
         limelight.start();
 
+        // allocate the lists
+        matchingAllTags = new ArrayList<>();
+        matchingNearTags = new ArrayList<>();
+        matchingFarTags = new ArrayList<>();
+    }
+    private void clearLists() {
+        // empty the lists so we don't accidentally use old data
+        // empty the lists so we don't accidentally use old data
+        matchingAllTags.clear();
+        matchingNearTags.clear();
+        matchingFarTags.clear();
+        tags = "";
     }
     public int updateTags(){
         LLResult result = limelight.getLatestResult();
@@ -97,11 +109,8 @@ public class RoLimelight {
         if (result != null && result.isValid()) {
             robot.opMode.telemetry.addData("pipeline index", result.getPipelineIndex());
             allTags = result.getFiducialResults();
-            matchingAllTags = new ArrayList<>();
-            matchingNearTags = new ArrayList<>();
-            matchingFarTags = new ArrayList<>();
+            clearLists();
             for (LLResultTypes.FiducialResult tag : allTags) {
-                // for testing, we just say that everything matches
                 int tagId = tag.getFiducialId();
                 tags += " " + tagId;
                 if (RED_NEAR.contains(tagId)) {
@@ -122,25 +131,33 @@ public class RoLimelight {
     }
 
     public void filter(){
-        String tags = "";
+        clearLists();
         for (LLResultTypes.FiducialResult tag : allTags) {
-            // for testing, we just say that everything matches
             int tagId = tag.getFiducialId();
-            if (robot.isAutoRed && RED_NEAR.contains(tagId)) {
-                matchingAllTags.add(tag);
-                matchingNearTags.add(tag);
-            }
-            if (robot.isAutoRed && RED_FAR.contains(tagId)) {
-                matchingFarTags.add(tag);
-                matchingAllTags.add(tag);
-            }
-            if (!robot.isAutoRed && BLUE_NEAR.contains(tagId)) {
-                matchingAllTags.add(tag);
-                matchingNearTags.add(tag);
-            }
-            if (!robot.isAutoRed && BLUE_FAR.contains(tagId)) {
-                matchingAllTags.add(tag);
-                matchingFarTags.add(tag);
+            if (robot.isAutoRed) {
+                // only keep red tags
+                if (RED_NEAR.contains(tagId)) {
+                    matchingAllTags.add(tag);
+                    matchingNearTags.add(tag);
+                    tags += " " + tagId;
+                }
+                if (RED_FAR.contains(tagId)) {
+                    matchingFarTags.add(tag);
+                    matchingAllTags.add(tag);
+                    tags += " " + tagId;
+                }
+            } else {
+                // only keep blue tags
+                if (BLUE_NEAR.contains(tagId)) {
+                    matchingAllTags.add(tag);
+                    matchingNearTags.add(tag);
+                    tags += " " + tagId;
+                }
+                if (BLUE_FAR.contains(tagId)) {
+                    matchingAllTags.add(tag);
+                    matchingFarTags.add(tag);
+                    tags += " " + tagId;
+                }
             }
         }
     }
