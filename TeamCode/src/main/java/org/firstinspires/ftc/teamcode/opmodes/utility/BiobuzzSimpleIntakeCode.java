@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.testing;
+package org.firstinspires.ftc.teamcode.opmodes.utility;
 
 /*
 Copyright 2026 FIRST Tech Challenge Team 24664
@@ -21,21 +21,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 /**
- * This file contains a minimal example of a Linear "OpMode". An OpMode is a 'program' that runs
- * in either the autonomous or the TeleOp period of an FTC match. The names of OpModes appear on
- * the menu of the FTC Driver Station. When an selection is made from the menu, the corresponding
- * OpMode class is instantiated on the Robot Controller and executed.
- *
- * Remove the @Disabled annotation on the next line or two (if present) to add this OpMode to the
- * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
- * added to the Driver Station.
+ * Use this opMode to test the intake.
+ * Joysticks control the front and back intakes separately.
  */
 
-@TeleOp(name = "Test: Simple Intake", group = "Test")
+@Utility(name = "Test: Simple Intake", description = "Joysticks control front and back intake")
 public class BiobuzzSimpleIntakeCode extends LinearOpMode {
 
     DcMotor	frontIntake;

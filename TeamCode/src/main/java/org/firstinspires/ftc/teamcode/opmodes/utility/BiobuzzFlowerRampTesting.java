@@ -1,13 +1,21 @@
-package org.firstinspires.ftc.teamcode.opmodes.testing;
+package org.firstinspires.ftc.teamcode.opmodes.utility;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.RoRobot;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 
-@TeleOp(name = "Biobuzz FlowerRamp Testing", group = "Test")
+/********************************************
+ * With this opMode, you can use the joystick to slowly adjust the
+ * flower ramp position. The position is output in the telemetry.
+ * This means you can move the flower ramp to its upper and lower
+ * limits and read of the servo position information from the telemetry.
+ * Then copy those values into the subsystems.FlowerRamp.java code.
+ */
+@Utility(name = "Biobuzz FlowerRamp Testing", description = "Use joystick to test flower ramp limits")
 public class BiobuzzFlowerRampTesting  extends LinearOpMode {
     public RoRobot robot = null;
 
