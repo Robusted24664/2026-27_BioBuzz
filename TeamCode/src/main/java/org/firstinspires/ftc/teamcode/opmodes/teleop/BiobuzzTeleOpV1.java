@@ -57,6 +57,8 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
         Spindexer spindexer = robot.spindexer;
         FlowerRamp flowerRamp = robot.flowerRamp;
 
+        drivetrain.brakingOn();
+
         Drivetrain.DriveParameters slowForward = Drivetrain.getDriveParametersForSlowForward();
         Drivetrain.DriveParameters mediumForward = Drivetrain.getDriveParametersForMediumForward();
         Drivetrain.DriveParameters fastForward = Drivetrain.getDriveParametersForFastForward();
