@@ -28,14 +28,10 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
- * This file contains a minimal example of a Linear "OpMode". An OpMode is a 'program' that runs
- * in either the autonomous or the TeleOp period of an FTC match. The names of OpModes appear on
- * the menu of the FTC Driver Station. When an selection is made from the menu, the corresponding
- * OpMode class is instantiated on the Robot Controller and executed.
+ * A simple opMode to just move about 10 inches and park.
  *
- * Remove the @Disabled annotation on the next line or two (if present) to add this OpMode to the
- * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
- * added to the Driver Station.
+ * Warning: This doesn't set the alliance color or the position,
+ * so it won't set up some things you might expect for teleop.
  */
 @Autonomous(name = "Biobuzz Auto Move", group = "AAA")
 public class BiobuzzAutoMove extends LinearOpMode {
