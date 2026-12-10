@@ -41,6 +41,7 @@ public class Shooter {
     public double TBHerror;
     public double shooterPower = 1;
     public double targetVelocity = 0;
+    public boolean isShooterActive = false;
 
     ///////////////////////////////////
     /// CONSTANTS
@@ -127,10 +128,19 @@ public class Shooter {
 
     /*********************
      * Off
-     * - turn the flywheel motors off
+     * - turn the flywheel motors off and disable updates
      *********************/
     public void off() {
+        isShooterActive = false;
         setPower(0);
+    }
+
+    /*********************
+     * On
+     * - enable updates (shooter power will update during robot.updateStuff)
+     *********************/
+    public void on() {
+        isShooterActive = true;
     }
 
     /*********************
@@ -231,6 +241,10 @@ public class Shooter {
     }
 
     public double updateShooterPower(){
+        if (!isShooterActive) {
+            // only run while the shooter is active
+            return 0;
+        }
         double currentVelocity = getVelocity();
         double newError = currentVelocity - targetVelocity;
         double delta = TBH_GAIN * newError;

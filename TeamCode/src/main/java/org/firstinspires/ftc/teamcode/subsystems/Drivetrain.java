@@ -627,7 +627,7 @@ public class Drivetrain {
             robot.opMode.telemetry.update();
 
 
-            updatePose();
+            robot.updateStuff();
             double dHeading = RoPose.normalizeAngle(heading - poseEst.heading);
             Log.d("turnToHeading", "target heading: " + heading);
             Log.d("turnToHeading", "pose heading: " + poseEst.heading);
@@ -869,7 +869,7 @@ public class Drivetrain {
             RoPose target,
             double vCMax,
             double vDiffMax) {
-        updatePose();
+        robot.updateStuff();
         RoPose drivingPose = poseEst;
         // getting the target's pose in robot coordinates.
         RoPose relPose = drivingPose.getRelativeRoPoseFor(target);
@@ -925,7 +925,7 @@ public class Drivetrain {
             double targetHeadingD,
             DriveParameters params) {
         RoPose target = RoPose.RoPoseD(target_x, target_y, targetHeadingD);
-        updatePose();
+        robot.updateStuff();
         RoPose drivingPose = this.poseEst;
         RoPose relPose = drivingPose.getRelativeRoPoseFor(target);
         RoPose robotPoseInTargetPOV = relPose.inverse();
@@ -1270,7 +1270,7 @@ public class Drivetrain {
             double vDiffMax,
             double alignmentThreshold,
             DRIVE_DIRECTION direction) {
-        updatePose();
+        robot.updateStuff();
         RoPose drivingPose = poseEst;
         if (direction == DRIVE_DIRECTION.REVERSE) {
             drivingPose = drivingPose.thenRotate(Math.PI);

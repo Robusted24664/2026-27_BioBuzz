@@ -87,6 +87,9 @@ public class LM2Auto extends LinearOpMode {
 
         //sleep(1000);
         //intake(0);
+
+        /* this is the old parking code, so commented out for now
+        // go to park
         intake.intakeBack(-1);
 
         drivetrain.turnToHeadingDAndStop(90,mediumForward);
@@ -96,23 +99,31 @@ public class LM2Auto extends LinearOpMode {
         // -60.797, -62.77, 90
 
         sleep(1000);
-
+        */
     }
 
-    //Shooting toward closer hive
+    // Shooting toward closer hive
+    // Note: we might need to have a slightly different function each time it is used.
+    // Why? Because when we are coming from a different location, the momentum is different.
+    // For now, we will try to just use one function.
     public void nearShoot(){
-        drivetrain.strafeToPoseAndContinueD(-47.4,-55.2,44.075, mediumForward);
-        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,44.075, slowForward);
+        shooter.on();
+        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
+        drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
+        // would it be useful to add a slower turn at the end? Not sure.
+        // if you want to try it, uncomment the line below
+        // drivetrain.turnToHeadingDAndStop(44.075,slowForward);
         for (int i=0; i<7; i++) {
-                        shooter.shoot();
+            shooter.shoot();
         }
         shooter.off();
         hasBalls = false;
     }
 
     public void farShoot(){
-        drivetrain.strafeToPoseAndContinueD(-52,53,-41, mediumForward);
-        drivetrain.strafeToPoseAndStopD(-51,52,-41, slowForward);
+        shooter.on();
+        drivetrain.strafeToPoseAndStopD(-51,52,-90, mediumForward);
+        drivetrain.turnToHeadingDAndStop(-41,mediumForward);
         for (int i=0; i<7; i++) {
             shooter.shoot();
         }
@@ -125,6 +136,7 @@ public class LM2Auto extends LinearOpMode {
         drivetrain.strafeToPoseAndStopD(-58,-54,90, mediumForward);
         drivetrain.strafeToPoseAndStopD(-60,-62,90, mediumForward);
         sleep(500);
+        hasBalls = true;
     }
 
     public void collectFlower(){

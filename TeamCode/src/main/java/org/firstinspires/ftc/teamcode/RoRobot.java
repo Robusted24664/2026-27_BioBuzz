@@ -123,4 +123,8 @@ public class RoRobot {
         IDK
     }
 
+    public void updateStuff() {
+        drivetrain.updatePose();
+        shooter.updateShooterPower();
+    }
 }
