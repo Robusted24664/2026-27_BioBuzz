@@ -243,7 +243,7 @@ public class RoLimelight {
         }
     }
 
-    public  double angleToTargetNear(){
+    public double angleToTargetNear(){
         return angleToTarget(matchingNearTags);
     }
     public double angleToTargetFar(){

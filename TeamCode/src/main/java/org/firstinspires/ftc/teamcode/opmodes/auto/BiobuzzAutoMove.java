@@ -37,7 +37,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
  * added to the Driver Station.
  */
-@Autonomous
+@Autonomous(name = "Biobuzz Auto Move", group = "AAA")
 public class BiobuzzAutoMove extends LinearOpMode {
 
     //Drivetrain

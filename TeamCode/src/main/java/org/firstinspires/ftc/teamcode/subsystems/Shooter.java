@@ -168,13 +168,13 @@ public class Shooter {
      * - wait for speed to stabilize, then shoot
      *********************/
     public void shoot(){
-        isSpeedStable ();
+        isSpeedStable();
         spindexer.toNextPosition();
     }
 
     public void shootWhileTrigger(){
         while(robot.opMode.opModeIsActive() && robot.opMode.gamepad1.right_trigger > 0.5){
-            if(isSpeedStable ()){
+            if(isSpeedStable()){
                 spindexer.toNextPosition(true);
                 double endTime = robot.runtime.seconds() + 0.5;
                 while (robot.runtime.seconds() < endTime){
@@ -193,6 +193,7 @@ public class Shooter {
         while(robot.opMode.opModeIsActive() && robot.runtime.seconds() <= timeout) {
             double currentError = updateShooterPower();
             robot.opMode.telemetry.addData("Shooter error", "%5.2f", currentError);
+            robot.opMode.telemetry.addData("Shooter Power", "%5.2f", shooterPower);
             robot.opMode.telemetry.update();
             if (requireTrigger && robot.opMode.gamepad1.right_trigger < 0.5) break;
             if (Math.abs(currentError) <= 50 ){
