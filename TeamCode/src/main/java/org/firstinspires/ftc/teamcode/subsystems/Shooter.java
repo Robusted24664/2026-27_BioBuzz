@@ -69,6 +69,8 @@ public class Shooter {
         // Flywheel Motors
         topShooter = getAndInitShooterMotor(robot.hardwareMap,"topShooter", false);
         bottomShooter = getAndInitShooterMotor(robot.hardwareMap,"bottomShooter", true);
+
+        selectShooting();
     }
 
     ////////////////////////////////////

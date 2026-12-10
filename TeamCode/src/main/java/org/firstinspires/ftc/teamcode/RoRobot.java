@@ -96,8 +96,8 @@ public class RoRobot {
     public void initializeAuto() {
         drivetrain.initializeOdoPosition();
         opMode.sleep(500);
-
         drivetrain.brakingOff();
+        shooter.selectShooting();
     }
 
     public void initializeAutoNotOdo() {
