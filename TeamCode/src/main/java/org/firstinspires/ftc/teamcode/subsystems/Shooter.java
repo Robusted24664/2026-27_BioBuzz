@@ -42,10 +42,13 @@ public class Shooter {
     public double shooterPower = 1;
     public double targetVelocity = 0;
     public boolean isShooterActive = false;
+    public int stableCount = 0;
+    public double currentVelocity = 0.0;
 
     ///////////////////////////////////
     /// CONSTANTS
     ///////////////////////////////////
+    ///
     static final double MAX_HOOD_POS = 0.8;// Maximum rotational position
     static final double MIN_HOOD_POS = 0.4;// Minimum rotational position
     public final double SHOOTING_VELOCITY = 1700;//USED TO BE 1700
@@ -200,30 +203,17 @@ public class Shooter {
     }
 
     public boolean isSpeedStable (boolean requireTrigger){
-        int counter = 0;
-        double powerSum = 0.0;
         double timeout = robot.runtime.seconds() + 10.0;
         on();
         while(robot.opMode.opModeIsActive() && robot.runtime.seconds() <= timeout) {
             double currentError = updateShooterPower();
-            double currentVelocity = getVelocity();
             robot.opMode.telemetry.addData("Shooter error", "%5.2f", currentError);
             robot.opMode.telemetry.addData("Shooter Power", "%5.2f", shooterPower);
             robot.opMode.telemetry.addData("Target velocity","%5.2f",targetVelocity);
             robot.opMode.telemetry.addData("current velocity","%5.2f",currentVelocity);
             robot.opMode.telemetry.update();
             if (requireTrigger && robot.opMode.gamepad1.right_trigger < 0.5) break;
-            if (Math.abs(currentError) <= 50 ){
-                counter += 1;
-                powerSum += shooterPower;
-            }
-            else{
-                counter = 0 ;
-                powerSum = 0;
-            }
-            if (counter > 100 ){
-                shooterPower = powerSum/counter;
-                setPower(shooterPower);
+            if (stableCount > 25 ){
                 return true;
             }
         }
@@ -250,9 +240,15 @@ public class Shooter {
             // only run while the shooter is active
             return 0;
         }
-        double currentVelocity = getVelocity();
+        currentVelocity = getVelocity();
         double newError = currentVelocity - targetVelocity;
         double delta = TBH_GAIN * newError;
+        if(Math.abs(newError) <= 50 ){
+            stableCount += 1;
+        }
+        else{
+            stableCount = 0 ;
+        }
         shooterPower -= delta;
         shooterPower = Range.clip(shooterPower, 0.5, 1.0);
         if (Math.signum(newError) != Math.signum(TBHerror)) {
@@ -260,7 +256,6 @@ public class Shooter {
             TBHpower = shooterPower;
             TBHerror = newError;
         }
-        robot.opMode.telemetry.addData("current velocity","%5.2f",currentVelocity);
         setPower(shooterPower);
         return newError;
     }

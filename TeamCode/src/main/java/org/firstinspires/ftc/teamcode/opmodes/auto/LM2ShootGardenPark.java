@@ -75,7 +75,7 @@ public class LM2ShootGardenPark extends LinearOpMode {
         waitForStart();
 
         drivetrain.brakingOn();
-
+        shooter.on();
         //test for init test is forward 10in, turn 90 degrees, strafe right 5in
         //-29.588 -54.219, 44.075
 
@@ -136,6 +136,7 @@ public class LM2ShootGardenPark extends LinearOpMode {
         drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
     }
     public void shoot(){
+        intake.intakeBack(1);
         shooter.on();
         // would it be useful to add a slower turn at the end? Not sure.
         // if you want to try it, uncomment the line below
@@ -145,6 +146,7 @@ public class LM2ShootGardenPark extends LinearOpMode {
         }
         shooter.off();
         hasBalls = false;
+        intake.intakeBack(0);
     }
 
     public void farShoot(){
@@ -164,6 +166,7 @@ public class LM2ShootGardenPark extends LinearOpMode {
         drivetrain.strafeToPoseAndStopD(-60,-62,90, mediumForward);
         sleep(500);
         hasBalls = true;
+        intake.intakeBack(0);
     }
 
     public void collectFlower(){
