@@ -213,7 +213,7 @@ public class Shooter {
             robot.opMode.telemetry.addData("current velocity","%5.2f",currentVelocity);
             robot.opMode.telemetry.update();
             if (requireTrigger && robot.opMode.gamepad1.right_trigger < 0.5) break;
-            if (stableCount > 25 ){
+            if (stableCount > 40 ){
                 return true;
             }
         }

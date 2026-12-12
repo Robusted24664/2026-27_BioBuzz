@@ -104,6 +104,16 @@ public class Intake {
     public void intakeBack(double multiplier) {
         intakeGeneral(0, multiplier);
     }
-
+    public boolean attemptIntakeBack(){
+        intakeBack(1);
+        robot.opMode.sleep(50);
+        if(spindexer.getSpindexerVelocity() <= 500){
+            off();
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
 
 }

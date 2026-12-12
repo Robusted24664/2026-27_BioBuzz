@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.RoRobot;
 
@@ -20,7 +21,7 @@ public class Spindexer {
     /// ////////////////////////////////
     /// hardware I use but don't manage
     /// ////////////////////////////////
-    DcMotor spindexerEncoder = null;
+    DcMotorEx spindexerEncoder = null;
 
     /// ////////////////////////////////
     /// CONSTANTS
@@ -40,7 +41,7 @@ public class Spindexer {
         /// * Calling spindexerEncoder.getCurrentPosition() is OK.
         /// * robot.drivetrain.resetAllEncoders() can be called during initialization.
         /// ... but that's about it
-        spindexerEncoder = spindexerEncoderMotor;
+        spindexerEncoder = (DcMotorEx) spindexerEncoderMotor;
     }
 
     ////////////////////////////////////////////////////////////////////////
@@ -195,5 +196,9 @@ public class Spindexer {
     public void toPreviousPosition() {
         toPreviousPosition(false);
     }
-
+    public double getSpindexerVelocity(){
+        double spinvelocity = spindexerEncoder.getVelocity();
+        robot.opMode.telemetry.addData("spindexer velocity","%5.2f",spinvelocity);
+        return spinvelocity;
+    }
 }

@@ -126,5 +126,6 @@ public class RoRobot {
     public void updateStuff() {
         drivetrain.updatePose();
         shooter.updateShooterPower();
+        spindexer.getSpindexerVelocity();
     }
 }
