@@ -102,7 +102,7 @@ public class Lm2ShootGardenShootFlowerPark  extends LinearOpMode {
 
         //Drive to parking
         //Current values work fine
-        drivetrain.strafeToPoseAndStopD(-50.67,-54.219,90,mediumForward);
+        //drivetrain.strafeToPoseAndStopD(-50.67,-54.219,90,mediumForward);
         drivetrain.strafeToPoseAndStopD(-57.67,22.249,90,mediumForward);
         sleep(500);
 
