@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
 
 
-@Autonomous(name = "LM2 Auto", group = "AAA")
+@Autonomous(name = "Shoot Garden Park", group = "AAA")
 public class LM2Auto extends LinearOpMode {
     public RoRobot robot = null;
 
@@ -92,7 +92,12 @@ public class LM2Auto extends LinearOpMode {
             shoot();
         }
          */
-        drivetrain.strafeToPoseAndStopD(-55.67,24.249,90,mediumForward);
+
+        //Drive to parking
+        //Current values work fine
+        drivetrain.strafeToPoseAndStopD(-50.67,-54.219,90,mediumForward);
+        drivetrain.strafeToPoseAndStopD(-57.67,22.249,90,mediumForward);
+        sleep(500);
 
 
         //drivetrain.strafeToPoseAndStopD(-46,-54.219,90, mediumForward);
