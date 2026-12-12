@@ -43,7 +43,6 @@ public class LM2Auto extends LinearOpMode {
         flowerRamp = robot.flowerRamp;
 
         // the robot starting pos
-        // for init test pos is 0,0,0
         drivetrain.setPoseD(-37.86, -62.77 + 48.0, 90);
 
         while (opModeInInit()) {
