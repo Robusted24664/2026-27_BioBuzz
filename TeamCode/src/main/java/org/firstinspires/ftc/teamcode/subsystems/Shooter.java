@@ -180,11 +180,13 @@ public class Shooter {
      * - wait for speed to stabilize, then shoot
      *********************/
     public void shoot(){
+        on();
         isSpeedStable();
         spindexer.toNextPosition();
     }
 
     public void shootWhileTrigger(){
+        on();
         while(robot.opMode.opModeIsActive() && robot.opMode.gamepad1.right_trigger > 0.5){
             if(isSpeedStable()){
                 spindexer.toNextPosition(true);
@@ -201,11 +203,14 @@ public class Shooter {
         int counter = 0;
         double powerSum = 0.0;
         double timeout = robot.runtime.seconds() + 10.0;
-
+        on();
         while(robot.opMode.opModeIsActive() && robot.runtime.seconds() <= timeout) {
             double currentError = updateShooterPower();
+            double currentVelocity = getVelocity();
             robot.opMode.telemetry.addData("Shooter error", "%5.2f", currentError);
             robot.opMode.telemetry.addData("Shooter Power", "%5.2f", shooterPower);
+            robot.opMode.telemetry.addData("Target velocity","%5.2f",targetVelocity);
+            robot.opMode.telemetry.addData("current velocity","%5.2f",currentVelocity);
             robot.opMode.telemetry.update();
             if (requireTrigger && robot.opMode.gamepad1.right_trigger < 0.5) break;
             if (Math.abs(currentError) <= 50 ){
@@ -255,6 +260,7 @@ public class Shooter {
             TBHpower = shooterPower;
             TBHerror = newError;
         }
+        robot.opMode.telemetry.addData("current velocity","%5.2f",currentVelocity);
         setPower(shooterPower);
         return newError;
     }

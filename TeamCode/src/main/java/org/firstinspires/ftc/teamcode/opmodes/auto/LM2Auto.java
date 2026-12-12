@@ -79,9 +79,21 @@ public class LM2Auto extends LinearOpMode {
         //test for init test is forward 10in, turn 90 degrees, strafe right 5in
         //-29.588 -54.219, 44.075
 
-        nearShoot();
+        goToNear();
+        shoot();
         collectGarden();
-        nearShoot();
+        /*
+        goToNear();
+        if(isTipped()){
+            farShoot();
+        }
+        else {
+            goToNear();
+            shoot();
+        }
+         */
+        drivetrain.strafeToPoseAndStopD(-55.67,24.249,90,mediumForward);
+
 
         //drivetrain.strafeToPoseAndStopD(-46,-54.219,90, mediumForward);
         //drivetrain.strafeToPoseAndStopD(-60.432,-62.219,90, mediumForward);//goes back towards the corner
@@ -114,10 +126,12 @@ public class LM2Auto extends LinearOpMode {
     // Note: we might need to have a slightly different function each time it is used.
     // Why? Because when we are coming from a different location, the momentum is different.
     // For now, we will try to just use one function.
-    public void nearShoot(){
-        shooter.on();
+    public void goToNear(){
         drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
         drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
+    }
+    public void shoot(){
+        shooter.on();
         // would it be useful to add a slower turn at the end? Not sure.
         // if you want to try it, uncomment the line below
         // drivetrain.turnToHeadingDAndStop(44.075,slowForward);
@@ -149,5 +163,11 @@ public class LM2Auto extends LinearOpMode {
 
     public void collectFlower(){
 
+    }
+    public boolean isTipped(){
+        goToNear();
+        limelight.updateTags();
+        boolean isColorCorrect = limelight.canYouSeeMyColor();
+        return !isColorCorrect;
     }
 }

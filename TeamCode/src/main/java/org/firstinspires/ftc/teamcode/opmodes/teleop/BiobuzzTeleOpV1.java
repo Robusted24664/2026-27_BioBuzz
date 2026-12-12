@@ -159,6 +159,7 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
 
             //Set Power
             if(flywheelOn){
+                shooter.on();
                 shooter.updateShooterPower();
             } else {
                 shooter.off();
