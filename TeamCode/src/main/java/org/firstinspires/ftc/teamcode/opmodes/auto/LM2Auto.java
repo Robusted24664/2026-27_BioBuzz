@@ -56,6 +56,15 @@ public class LM2Auto extends LinearOpMode {
             }
             String color = robot.isAutoRed ? "Red" : "Blue";
             telemetry.addData("alliance color", color);
+            limelight.updateTags();
+            boolean isColorCorrect = limelight.canYouSeeMyColor();
+            telemetry.addData("correct aprilTags detected", isColorCorrect);
+            if (isColorCorrect) {
+                limelight.filter();
+                telemetry.addData("near targets visible", limelight.strNearTags);
+                telemetry.addData("number of near targets visible", limelight.matchingNearTags.size());
+                telemetry.addData("angle to near target", limelight.angleToTargetNear());
+            }
             drivetrain.updatePose();
             drivetrain.reportPositionData();
         }

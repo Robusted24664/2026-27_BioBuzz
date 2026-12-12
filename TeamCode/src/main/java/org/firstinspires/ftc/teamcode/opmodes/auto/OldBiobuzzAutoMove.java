@@ -21,11 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
  * A simple opMode to just move about 10 inches and park.
@@ -33,8 +29,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Warning: This doesn't set the alliance color or the position,
  * so it won't set up some things you might expect for teleop.
  */
-@Autonomous(name = "Biobuzz Auto Move", group = "AAA")
-public class BiobuzzAutoMove extends LinearOpMode {
+
+@Autonomous(name = "OLD Biobuzz Auto Move (LM1)", group = "OLD")
+
+public class OldBiobuzzAutoMove extends LinearOpMode {
 
     //Drivetrain
     DcMotor	frontLeft;

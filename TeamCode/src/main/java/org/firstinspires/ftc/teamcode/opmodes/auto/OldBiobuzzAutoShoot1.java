@@ -39,9 +39,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
  * Driver Station OpMode list, or add a @Disabled annotation to prevent this OpMode from being
  * added to the Driver Station.
  */
-@Autonomous(name = "Biobuzz Auto Shoot 1 (LM1)", group = "AAB")
+@Autonomous(name = "OLD Biobuzz Auto Shoot 1 (LM1)", group = "OLD")
 
-public class BiobuzzAutoShoot1 extends LinearOpMode {
+public class OldBiobuzzAutoShoot1 extends LinearOpMode {
     public RoRobot robot = null;
 
 

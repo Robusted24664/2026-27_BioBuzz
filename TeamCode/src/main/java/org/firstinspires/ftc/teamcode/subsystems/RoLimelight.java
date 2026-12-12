@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
@@ -46,7 +45,9 @@ public class RoLimelight {
     public int numRed = 0;
     public int numBlue = 0;
     int alignedFrames = 0;
-    private String tags = "";
+    public String strTags = "";
+    public String strNearTags = "";
+    public String strFarTags = "";
 
     // Map each of the 4 tag IDs on your target cell to its physical horizontal offset
     // IN METERS from the cell center when UPRIGHT (negative = left, positive = right).
@@ -100,7 +101,9 @@ public class RoLimelight {
         matchingAllTags.clear();
         matchingNearTags.clear();
         matchingFarTags.clear();
-        tags = "";
+        strTags = "";
+        strNearTags = "";
+        strFarTags = "";
     }
     public int updateTags(){
         LLResult result = limelight.getLatestResult();
@@ -112,7 +115,7 @@ public class RoLimelight {
             clearLists();
             for (LLResultTypes.FiducialResult tag : allTags) {
                 int tagId = tag.getFiducialId();
-                tags += " " + tagId;
+                strTags += " " + tagId;
                 if (RED_NEAR.contains(tagId)) {
                     numRed += 1;
                 }
@@ -139,32 +142,47 @@ public class RoLimelight {
                 if (RED_NEAR.contains(tagId)) {
                     matchingAllTags.add(tag);
                     matchingNearTags.add(tag);
-                    tags += " " + tagId;
+                    strTags += " " + tagId;
+                    strNearTags += " " + tagId;
                 }
                 if (RED_FAR.contains(tagId)) {
                     matchingFarTags.add(tag);
                     matchingAllTags.add(tag);
-                    tags += " " + tagId;
+                    strTags += " " + tagId;
+                    strFarTags += " " + tagId;
                 }
             } else {
                 // only keep blue tags
                 if (BLUE_NEAR.contains(tagId)) {
                     matchingAllTags.add(tag);
                     matchingNearTags.add(tag);
-                    tags += " " + tagId;
+                    strTags += " " + tagId;
+                    strNearTags += " " + tagId;
                 }
                 if (BLUE_FAR.contains(tagId)) {
                     matchingAllTags.add(tag);
                     matchingFarTags.add(tag);
-                    tags += " " + tagId;
+                    strTags += " " + tagId;
+                    strFarTags += " " + tagId;
                 }
             }
         }
     }
 
+    // detect color is for detection during the auto initialization phase
     public RoRobot.COLOR detectColor() {
+        if (numRed > 0 && numBlue==0) {
+            return RoRobot.COLOR.RED;
+        } else if (numBlue > 0 && numRed==0) {
+            return RoRobot.COLOR.BLUE;
+        }
         return RoRobot.COLOR.IDK;
     }
+
+    // Detects both the right-side-up tags on your side
+    // of the field and the upside-down tags on the other side.
+    // Reason: If you can see any tags of your color, it means
+    // that the hive is tipped up on your side.
     public boolean canYouSeeMyColor(){
         if(robot.isAutoRed){
             return numRed>0;
