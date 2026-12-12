@@ -67,6 +67,7 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
         ////////
         //Init//
         ////////
+        double targetVelocity = shooter.SHOOTING_VELOCITY;
 
         while (opModeInInit() ){
             double spindexerPosition = spindexer.getCurrentPosition();
@@ -135,15 +136,19 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
             if(gamepad1.xWasPressed()){
                 flywheelOn = !flywheelOn;
             }
-            /* decided to reuse dpadup and down for flower ramp
-            if(gamepad1.dpadUpWasPressed()){
-                shooter.selectShooting();
+            //Adjust the shooter speed
+            if(gamepad1.rightBumperWasPressed()){
+                targetVelocity += 40;
+                shooter.setTargetVelocity(targetVelocity);
             }
-            if(gamepad1.dpadDownWasPressed()){
-                shooter.selectPassing();
+            if(gamepad1.leftBumperWasPressed()){
+                targetVelocity -= 40;
+                shooter.setTargetVelocity(targetVelocity);
             }
-            */
-
+            if(gamepad1.left_bumper && gamepad1.right_bumper){
+                targetVelocity = shooter.SHOOTING_VELOCITY;
+                shooter.setTargetVelocity(targetVelocity);
+            }
             //Flower Ramp
             if(gamepad1.dpadUpWasPressed()){
                 flowerRamp.up();
@@ -168,7 +173,12 @@ public class BiobuzzTeleOpV1 extends LinearOpMode {
 
             //Drive
             if (gamepad1.y) {
-                drivetrain.stepStrafeTowardPoseD(-50,-50,43, mediumForward);
+                shooter.on();
+                if (drivetrain.poseEst.getY() < 0) {
+                    drivetrain.stepStrafeTowardPoseD(-43.5,-51.5,+46, mediumForward);
+                } else {
+                    drivetrain.stepStrafeTowardPoseD(-43.5,+51.5,-46, mediumForward);
+                }
             } else {
                 // max speed is slowed unless left trigger is pulled
                 double maxSpeed  = (gamepad1.left_trigger > 0.5) ? 1.0 : 0.7;

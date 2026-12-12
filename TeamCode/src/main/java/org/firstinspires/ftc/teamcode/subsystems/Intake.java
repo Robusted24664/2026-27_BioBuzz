@@ -107,13 +107,23 @@ public class Intake {
     public boolean attemptIntakeBack(){
         intakeBack(1);
         robot.opMode.sleep(50);
-        if(spindexer.getSpindexerVelocity() <= 500){
-            off();
-            return false;
+        if(spindexer.getSpindexerVelocity() <= 500) {
+            // try to dislodge
+            robot.intake.intakeBack(-1);
+            robot.shooter.selectPassing();
+            robot.shooter.on();
+            spindexer.toIntegralRelativePosition(7);
+            robot.shooter.off();
+            robot.shooter.selectShooting();
+            // retry the spindexer movement
+            intakeBack(1);
+            robot.opMode.sleep(50);
+            if (spindexer.getSpindexerVelocity() <= 500) {
+                off();
+                return false;
+            }
         }
-        else {
-            return true;
-        }
+        return true;
     }
 
 }
