@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
 
 
 @Autonomous(name = "Shoot Garden Park", group = "AAA")
-public class LM2Auto extends LinearOpMode {
+public class LM2ShootGardenPark extends LinearOpMode {
     public RoRobot robot = null;
 
     public Drivetrain drivetrain;

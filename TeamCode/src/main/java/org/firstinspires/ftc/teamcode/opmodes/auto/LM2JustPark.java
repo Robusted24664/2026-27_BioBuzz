@@ -13,9 +13,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
 import org.firstinspires.ftc.teamcode.util.RoPose;
 
 
-@Autonomous(name = "LM2 Auto Move", group = "AAA")
+@Autonomous(name = "Just Park", group = "AAA")
 
-public class LM2AutoMove extends LinearOpMode {
+public class LM2JustPark extends LinearOpMode {
     public RoRobot robot = null;
 
     public Drivetrain drivetrain;
