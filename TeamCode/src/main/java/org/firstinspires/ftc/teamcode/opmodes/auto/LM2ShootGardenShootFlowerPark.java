@@ -141,6 +141,14 @@ public class LM2ShootGardenShootFlowerPark extends LinearOpMode {
     public void goToNear(){
         drivetrain.strafeToPoseAndStopD(-45.832,-54.219,90, mediumForward);
         drivetrain.turnToHeadingDAndStop(44.075,slowForward);
+
+
+
+
+        //drivetrain.strafeToPoseAndStopD(-44,-48.219,90, mediumForward);
+        //drivetrain.strafeToPoseAndStopD(-44,-48.219,53.9, slowForward);
+
+
     }
     public void shoot(){
         intake.intakeBack(1);

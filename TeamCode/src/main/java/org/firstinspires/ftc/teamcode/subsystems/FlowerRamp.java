@@ -21,8 +21,8 @@ public class FlowerRamp {
     /// Flower Ramp Constants
     ///////////////////////////////////
 
-    public final double TOP = 0.999;
-    public final double BOTTOM = 0.0678;
+    public final double TOP = 0.0337;
+    public final double BOTTOM = 0.936;
 
     ///////////////////////////////////
     /// Constructor -- how I am initialized
