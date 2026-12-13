@@ -139,8 +139,8 @@ public class Lm2ShootGardenShootFlowerPark  extends LinearOpMode {
     // Why? Because when we are coming from a different location, the momentum is different.
     // For now, we will try to just use one function.
     public void goToNear(){
-        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
-        drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
+        drivetrain.strafeToPoseAndStopD(-45.832,-54.219,90, mediumForward);
+        drivetrain.turnToHeadingDAndStop(44.075,slowForward);
     }
     public void shoot(){
         intake.intakeBack(1);
