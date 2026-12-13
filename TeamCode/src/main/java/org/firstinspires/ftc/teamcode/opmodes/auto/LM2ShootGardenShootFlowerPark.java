@@ -12,8 +12,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Spindexer;
 
 
-@Autonomous(name = "Shoot Garden Shoot Park", group = "AAA")
-public class Lm2ShootGardenShootPark extends LinearOpMode {
+@Autonomous(name = "Shoot Garden Shoot Flower Park", group = "AAA")
+public class LM2ShootGardenShootFlowerPark extends LinearOpMode {
     public RoRobot robot = null;
 
     public Drivetrain drivetrain;
@@ -85,6 +85,10 @@ public class Lm2ShootGardenShootPark extends LinearOpMode {
         shooter.on();
         goToNear();
         shoot();
+        if(intake.attemptIntakeBack()) {
+            collectFlower();
+        }
+
         /*
         goToNear();
         if(isTipped()){
@@ -98,7 +102,7 @@ public class Lm2ShootGardenShootPark extends LinearOpMode {
 
         //Drive to parking
         //Current values work fine
-        drivetrain.strafeToPoseAndStopD(-50.67,-54.219,90,mediumForward);
+        //drivetrain.strafeToPoseAndStopD(-50.67,-54.219,90,mediumForward);
         drivetrain.strafeToPoseAndStopD(-57.67,22.249,90,mediumForward);
         sleep(500);
 
@@ -135,8 +139,8 @@ public class Lm2ShootGardenShootPark extends LinearOpMode {
     // Why? Because when we are coming from a different location, the momentum is different.
     // For now, we will try to just use one function.
     public void goToNear(){
-        drivetrain.strafeToPoseAndStopD(-46.432,-54.219,90, mediumForward);
-        drivetrain.turnToHeadingDAndStop(44.075,mediumForward);
+        drivetrain.strafeToPoseAndStopD(-45.832,-54.219,90, mediumForward);
+        drivetrain.turnToHeadingDAndStop(44.075,slowForward);
     }
     public void shoot(){
         intake.intakeBack(1);
@@ -149,7 +153,6 @@ public class Lm2ShootGardenShootPark extends LinearOpMode {
         }
         shooter.off();
         hasBalls = false;
-        intake.intakeBack(0);
     }
 
     public void farShoot(){
@@ -173,6 +176,14 @@ public class Lm2ShootGardenShootPark extends LinearOpMode {
     }
 
     public void collectFlower(){
+        intake.intakeBack(1);
+        flowerRamp.down();
+        drivetrain.strafeToPoseAndStopD(-46, -23.5, 0, mediumForward);
+        drivetrain.strafeToPoseAndStopD(-55.9, -23.5, 0, slowForward);
+        drivetrain.strafeToPoseAndStopD(-55.9, -17.5, 0, slowForward);
+        drivetrain.strafeToPoseAndStopD(-55.9, -25.8, 0, slowForward);
+        drivetrain.strafeToPoseAndStopD(-46, -23.5, 0, mediumForward);
+        flowerRamp.up();
 
     }
     public boolean isTipped(){
